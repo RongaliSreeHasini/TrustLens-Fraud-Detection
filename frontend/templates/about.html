@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}About – TRUSTLENS Smart Website Fraud Detection{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="section-eyebrow">Mission &amp; Architecture</span>
+    <h1 class="page-title">About TRUSTLENS</h1>
+    <p class="page-lead">
+      Modern phishing attacks increasingly use valid HTTPS certificates, lookalike domains, and shortened links
+      to deceive users. TRUSTLENS gives everyday users and analysts a transparent, multi-signal pre-click security lens.
+    </p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="container">
+    <div class="about-grid">
+      <article class="glass-card feature-block">
+        <h2>Why Website Fraud Detection Matters</h2>
+        <p>
+          Credential harvesting, fake banking portals, and malicious downloads often rely on urgency and visual deception.
+          Checking a link before clicking helps users spot deceptive domain structures, brand impersonation,
+          newly registered domains, and known threat feeds before sensitive data is exposed.
+        </p>
+      </article>
+
+      <article class="glass-card feature-block">
+        <h2>Multi-Layered Detection Technology</h2>
+        <ul class="clean-list">
+          <li><strong>Rule-Based Heuristic Engine:</strong> Detects raw IP URLs, <code>@</code> spoofing, Punycode (<code>xn--</code>), excessive subdomains, suspicious keywords, dangerous file extensions, and brand typosquatting.</li>
+          <li><strong>AI Lexical Risk Model:</strong> Evaluates structural and entropy features using Logistic Regression to surface statistical similarity to phishing URLs.</li>
+          <li><strong>Live Network &amp; TLS Checks:</strong> Performs SSRF-safe DNS checks, TLS certificate inspection, and single-hop redirect verification.</li>
+          <li><strong>Domain &amp; Threat Intelligence:</strong> Queries RDAP/WHOIS for registration age and integrates with VirusTotal and Google Safe Browsing APIs when API keys are configured.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="glass-card principles-card">
+      <span class="section-eyebrow">Integrity Commitments</span>
+      <h2>Our Transparency &amp; Honesty Principles</h2>
+      <div class="principles-grid">
+        <div class="principle-item">
+          <h3>HTTPS Does Not Equal Safe</h3>
+          <p>
+            Overlooking fraud because of a padlock icon is a major security myth. Phishing sites routinely use free TLS certificates,
+            so TRUSTLENS never lowers a risk score simply because a URL uses HTTPS.
+          </p>
+        </div>
+        <div class="principle-item">
+          <h3>Zero Fabricated Intelligence</h3>
+          <p>
+            If domain registration data (RDAP/WHOIS) or external threat intelligence APIs are unavailable, rate-limited, or unconfigured,
+            TRUSTLENS explicitly marks them as <strong>Unavailable</strong> rather than guessing.
+          </p>
+        </div>
+        <div class="principle-item">
+          <h3>Verified vs. Unavailable Clarity</h3>
+          <p>
+            Every dashboard card distinguishes verified findings from unverified checks, ensuring users know exactly
+            what was inspected and what could not be confirmed.
+          </p>
+        </div>
+        <div class="principle-item">
+          <h3>No "100% Safe" Claims</h3>
+          <p>
+            Even when no warning signs are found (GREEN), TRUSTLENS states <em>"No Major Warning Signs Detected"</em>
+            because limited automated URL checks can never guarantee absolute safety.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

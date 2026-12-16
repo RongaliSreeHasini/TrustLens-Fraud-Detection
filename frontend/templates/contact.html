@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Contact – TRUSTLENS Smart Website Fraud Detection{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="section-eyebrow">Get In Touch</span>
+    <h1 class="page-title">Contact TRUSTLENS</h1>
+    <p class="page-lead">
+      Report a suspicious phishing URL, flag a false positive, or reach out about API integrations and hackathon feedback.
+    </p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="container contact-layout">
+    <div class="glass-card contact-info-card">
+      <h2>Security &amp; Support Channels</h2>
+      <p>
+        All messages submitted here are validated and securely stored in the local TRUSTLENS SQLite database for review.
+      </p>
+
+      <div class="contact-meta-list">
+        <div class="contact-meta-item">
+          <span class="meta-label">Phishing &amp; Fraud Reports</span>
+          <span class="meta-value">Include the full suspicious URL and where you encountered it.</span>
+        </div>
+        <div class="contact-meta-item">
+          <span class="meta-label">False Positive Reviews</span>
+          <span class="meta-value">Share the domain and classification details so rules can be refined.</span>
+        </div>
+        <div class="contact-meta-item">
+          <span class="meta-label">Threat Intel Integration</span>
+          <span class="meta-value">Supports optional VirusTotal v3 and Google Safe Browsing v4 keys via <code>.env</code>.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card contact-form-card">
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="form-row-two">
+          <div class="form-group">
+            <label for="contactName">Full Name</label>
+            <input type="text" id="contactName" name="name" placeholder="Alex Morgan" required minlength="2" maxlength="100" />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email Address</label>
+            <input type="email" id="contactEmail" name="email" placeholder="alex@example.com" required maxlength="150" />
+          </div>
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-group">
+            <label for="contactCategory">Inquiry Type</label>
+            <select id="contactCategory" name="category">
+              <option value="General Inquiry">General Inquiry</option>
+              <option value="Report Phishing URL">Report Phishing URL</option>
+              <option value="False Positive Review">False Positive Review</option>
+              <option value="API / Partnership">API / Partnership</option>
+              <option value="Bug Report">Bug Report</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Subject</label>
+            <input type="text" id="contactSubject" name="subject" placeholder="Suspicious link or feedback" required minlength="3" maxlength="150" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage">Message</label>
+          <textarea
+            id="contactMessage"
+            name="message"
+            rows="5"
+            placeholder="Describe your question, report, or URL details..."
+            required
+            minlength="10"
+            maxlength="3000"
+          ></textarea>
+        </div>
+
+        <div id="contactFeedback" class="form-feedback hidden" role="status"></div>
+
+        <button type="submit" id="contactSubmitBtn" class="btn btn-primary btn-full">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+{% endblock %}

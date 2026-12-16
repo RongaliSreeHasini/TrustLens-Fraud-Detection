@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+{% block title %}TRUSTLENS – Don't Trust Every Link. Verify Before You Click.{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>AI-Powered Phishing &amp; Website Fraud Intelligence</span>
+    </div>
+
+    <h1 class="hero-title">Don't Trust Every Link. Verify Before You Click.</h1>
+
+    <p class="hero-subtitle">
+      Inspect suspicious links before opening them. <strong>TRUSTLENS</strong> evaluates URL structure,
+      HTTPS &amp; TLS certificates, domain registration age, URL shorteners, phishing keywords, and threat intelligence
+      to deliver a transparent 0–100 risk score.
+    </p>
+
+    <div class="scanner-card glass-card">
+      <form id="analyzeForm" class="scanner-form" novalidate>
+        <div class="input-wrapper">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+            </svg>
+          </span>
+          <input
+            type="text"
+            inputmode="url"
+            id="urlInput"
+            name="url"
+            class="url-input"
+            placeholder="Enter website URL to inspect (e.g., https://example.com/login)"
+            autocomplete="off"
+            spellcheck="false"
+            required
+            aria-label="Website URL to analyze"
+          />
+          <button type="submit" id="analyzeBtn" class="btn btn-primary btn-analyze">
+            <span class="btn-label">Analyze Website</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="urlErrorBanner" class="inline-error hidden" role="alert"></div>
+
+        <div class="sample-urls">
+          <span class="sample-label">Try sample URLs:</span>
+          <button type="button" class="sample-chip" data-url="https://developer.mozilla.org/en-US/docs/Web/Security">
+            Legitimate Docs
+          </button>
+          <button type="button" class="sample-chip" data-url="https://bit.ly/3xClaimOffer">
+            URL Shortener
+          </button>
+          <button type="button" class="sample-chip" data-url="http://paypal-verify-account-login.xyz/auth/confirm">
+            Phishing Pattern
+          </button>
+          <button type="button" class="sample-chip" data-url="http://198.51.100.42/secure/banking/login">
+            Raw IP + HTTP
+          </button>
+        </div>
+      </form>
+
+      <!-- Live Scanning Animation -->
+      <div id="loadingScanner" class="loading-scanner hidden" aria-live="polite">
+        <div class="radar-wrap" aria-hidden="true">
+          <div class="radar-ring radar-ring-1"></div>
+          <div class="radar-ring radar-ring-2"></div>
+          <div class="radar-sweep"></div>
+          <div class="radar-core"></div>
+        </div>
+        <div class="loading-details">
+          <h2 class="loading-title">Scanning Target URL...</h2>
+          <p class="loading-sub" id="loadingStageText">Validating URL structure and lexical patterns</p>
+          <div class="scan-steps">
+            <span class="scan-step active" data-step="0">1. URL &amp; Brand Rules</span>
+            <span class="scan-step" data-step="1">2. HTTPS &amp; TLS Check</span>
+            <span class="scan-step" data-step="2">3. Domain Age &amp; Threat Intel</span>
+            <span class="scan-step" data-step="3">4. AI Lexical Scoring</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Results Dashboard -->
+<section id="resultsSection" class="results-section hidden" aria-live="polite">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <span class="section-eyebrow">Live Inspection Telemetry</span>
+        <h2 class="section-title">Risk Assessment Dashboard</h2>
+      </div>
+      <button type="button" id="clearResultsBtn" class="btn btn-ghost btn-sm">
+        Clear Current View
+      </button>
+    </div>
+
+    <!-- Top Verdict + Risk Gauge -->
+    <div id="verdictCard" class="verdict-card glass-card">
+      <div class="verdict-gauge-col">
+        <div class="gauge-wrapper">
+          <svg class="risk-gauge" viewBox="0 0 160 160">
+            <circle class="gauge-track" cx="80" cy="80" r="66" />
+            <circle class="gauge-progress" id="gaugeProgress" cx="80" cy="80" r="66" />
+          </svg>
+          <div class="gauge-center">
+            <span class="gauge-score" id="riskScoreValue">0</span>
+            <span class="gauge-max">/ 100</span>
+            <span class="gauge-caption">RISK SCORE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="verdict-info-col">
+        <div class="verdict-badges">
+          <span id="classificationBadge" class="status-pill">CLASSIFICATION</span>
+          <span id="coverageBadge" class="coverage-pill">0/7 Verified</span>
+        </div>
+        <h3 id="classificationTitle" class="verdict-title">Analysis Result</h3>
+        <div class="analyzed-target">
+          <span class="target-label">Target URL:</span>
+          <code id="analyzedUrlText" class="target-url"></code>
+        </div>
+        <p id="verdictSummary" class="verdict-summary"></p>
+        <div class="honesty-callout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4M12 8h.01" stroke-linecap="round" />
+          </svg>
+          <span id="safetyDisclaimerText"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Indicators Grid -->
+    <div class="subsection-header">
+      <h3>Security &amp; Intelligence Indicators</h3>
+      <span class="subsection-note">
+        Verified checks are clearly separated from unavailable data sources.
+      </span>
+    </div>
+    <div id="indicatorsGrid" class="indicators-grid"></div>
+
+    <!-- Findings, Explanation & Recommendations -->
+    <div class="dashboard-two-col">
+      <div class="glass-card panel-card">
+        <div class="panel-header">
+          <h3>Detected Warning Signs</h3>
+          <span id="warningCountBadge" class="count-badge">0</span>
+        </div>
+        <div id="warningSignsList" class="warnings-list"></div>
+      </div>
+
+      <div class="glass-card panel-card">
+        <div class="panel-header">
+          <h3>Detailed Explanation &amp; Score Breakdown</h3>
+        </div>
+        <div id="explanationContent" class="explanation-content"></div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-header">
+          <h3>Recommended Actions</h3>
+        </div>
+        <ul id="recommendationsList" class="recommendations-list"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="how-section">
+  <div class="container">
+    <div class="section-center-header">
+      <span class="section-eyebrow">Detection Pipeline</span>
+      <h2 class="section-title">How TRUSTLENS Works</h2>
+      <p class="section-desc">
+        Every submitted URL passes through four transparent verification layers before a risk classification is assigned.
+      </p>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step-card glass-card">
+        <div class="step-num">01</div>
+        <h3>URL Validation &amp; Structure</h3>
+        <p>
+          Normalizes the address, rejects unsafe schemes, and inspects IP hosts, Punycode homographs,
+          subdomain depth, URL shorteners, and brand lookalikes.
+        </p>
+      </article>
+
+      <article class="step-card glass-card">
+        <div class="step-num">02</div>
+        <h3>HTTPS &amp; Domain Intelligence</h3>
+        <p>
+          Verifies live TLS certificates and queries RDAP/WHOIS domain registration age where available —
+          never assuming HTTPS equals safety and never inventing missing dates.
+        </p>
+      </article>
+
+      <article class="step-card glass-card">
+        <div class="step-num">03</div>
+        <h3>AI Lexical &amp; Threat Feeds</h3>
+        <p>
+          Combines a calibrated lexical machine learning classifier with optional VirusTotal and Google Safe Browsing
+          threat intelligence feeds when configured.
+        </p>
+      </article>
+
+      <article class="step-card glass-card">
+        <div class="step-num">04</div>
+        <h3>Transparent Verdict</h3>
+        <p>
+          Assigns a 0–100 score and GREEN, YELLOW, or RED classification with clear explanations,
+          unavailable-check disclosures, and safety recommendations.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Analysis History -->
+<section id="history-section" class="history-section">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <span class="section-eyebrow">Persistent SQLite Log</span>
+        <h2 class="section-title">Analysis History</h2>
+      </div>
+      <div class="history-actions">
+        <button type="button" id="refreshHistoryBtn" class="btn btn-ghost btn-sm">Refresh</button>
+        <button type="button" id="clearHistoryBtn" class="btn btn-danger-outline btn-sm">Clear All</button>
+      </div>
+    </div>
+
+    <div class="glass-card history-card">
+      <div id="historyEmptyState" class="empty-state hidden">
+        <p>No URLs analyzed yet. Enter a link above to run your first security inspection.</p>
+      </div>
+
+      <div class="table-responsive" id="historyTableWrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Website URL</th>
+              <th>Classification</th>
+              <th>Risk Score</th>
+              <th>Date Analyzed</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analyzer.js') }}"></script>
+{% endblock %}

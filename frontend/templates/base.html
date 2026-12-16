@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}TRUSTLENS – Smart Website Fraud Detection System{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="cyber-bg" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <div class="glow-orb glow-orb-blue"></div>
+    <div class="glow-orb glow-orb-purple"></div>
+  </div>
+
+  <header class="navbar glass-nav">
+    <div class="container nav-inner">
+      <a href="{{ url_for('home_page') }}" class="brand" aria-label="TRUSTLENS Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M14 2.5L23.5 6.3V13.4C23.5 19.3 19.45 24.1 14 25.7C8.55 24.1 4.5 19.3 4.5 13.4V6.3L14 2.5Z"
+              stroke="url(#tlGrad)"
+              stroke-width="2.1"
+              fill="rgba(56,189,248,0.12)"
+            />
+            <circle cx="14" cy="13.5" r="3.6" stroke="#38BDF8" stroke-width="2" />
+            <path d="M16.7 16.2L19.2 18.7" stroke="#A855F7" stroke-width="2.1" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="tlGrad" x1="4.5" y1="2.5" x2="23.5" y2="25.7" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38BDF8" />
+                <stop offset="1" stop-color="#A855F7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">TRUSTLENS</span>
+          <span class="brand-tag">AI Fraud Intelligence</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="{{ url_for('home_page') }}" class="nav-link {% if active_page == 'home' %}active{% endif %}">
+          Scanner
+        </a>
+        <a href="{{ url_for('home_page') }}#how-it-works" class="nav-link">
+          How It Works
+        </a>
+        <a href="{{ url_for('home_page') }}#history-section" class="nav-link">
+          History
+        </a>
+        <a href="{{ url_for('about_page') }}" class="nav-link {% if active_page == 'about' %}active{% endif %}">
+          About
+        </a>
+        <a href="{{ url_for('contact_page') }}" class="nav-link {% if active_page == 'contact' %}active{% endif %}">
+          Contact
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">TRUSTLENS</span>
+        <p class="footer-copy">
+          Smart Website Fraud Detection System combining lexical AI, rule-based URL inspection,
+          live TLS &amp; RDAP verification, and optional threat intelligence feeds.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ url_for('home_page') }}">URL Scanner</a>
+        <a href="{{ url_for('about_page') }}">Methodology</a>
+        <a href="{{ url_for('contact_page') }}">Contact &amp; Report</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 TRUSTLENS Cybersecurity Project. Automated checks assist judgment and never replace human verification.</span>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
